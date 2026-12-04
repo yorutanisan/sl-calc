@@ -1,61 +1,61 @@
 {
- "asof": "2026-12-04T14:36+09:00",
+ "asof": "2026-12-04T15:30+09:00",
  "note": "Yahoo Finance のデータ（約20分遅れ）",
  "items": [
   {
-   "code": "9984",
-   "name": "ソフトバンクグループ",
-   "price": 3149.0,
-   "changePct": -7.63,
-   "volume": 193577300,
+   "code": "9432",
+   "name": "NTT",
+   "price": 173.5,
+   "changePct": 2.3,
+   "volume": 251443900,
    "t500": true
   },
   {
-   "code": "9432",
-   "name": "NTT",
-   "price": 173.6,
-   "changePct": 2.36,
-   "volume": 176493100,
+   "code": "9984",
+   "name": "ソフトバンクグループ",
+   "price": 3169.0,
+   "changePct": -7.04,
+   "volume": 217015400,
    "t500": true
   },
   {
    "code": "285A",
    "name": "キオクシアホールディングス",
-   "price": 9721.0,
-   "changePct": -6.26,
-   "volume": 175726100,
+   "price": 9743.0,
+   "changePct": -6.05,
+   "volume": 209515700,
    "t500": true
   },
   {
    "code": "5803",
    "name": "フジクラ",
-   "price": 2479.0,
-   "changePct": -4.56,
-   "volume": 93470100,
-   "t500": true
-  },
-  {
-   "code": "5801",
-   "name": "古河電気工業",
-   "price": 2105.0,
-   "changePct": -7.41,
-   "volume": 68932900,
+   "price": 2468.0,
+   "changePct": -4.99,
+   "volume": 105711400,
    "t500": true
   },
   {
    "code": "8766",
    "name": "東京海上ホールディングス",
-   "price": 606.7,
-   "changePct": 0.3,
-   "volume": 65464600,
+   "price": 605.1,
+   "changePct": 0.03,
+   "volume": 93371700,
    "t500": true
   },
   {
-   "code": "4062",
-   "name": "イビデン",
-   "price": 6093.0,
-   "changePct": -6.79,
-   "volume": 46016800,
+   "code": "5801",
+   "name": "古河電気工業",
+   "price": 2107.5,
+   "changePct": -7.3,
+   "volume": 76810100,
+   "t500": true
+  },
+  {
+   "code": "9434",
+   "name": "ソフトバンク",
+   "price": 240.8,
+   "changePct": 1.3,
+   "volume": 75273000,
    "t500": true
   },
   {
@@ -63,103 +63,103 @@
    "name": "日産自動車",
    "price": 241.0,
    "changePct": -4.37,
-   "volume": 44904300,
+   "volume": 61540900,
    "t500": true
   },
   {
-   "code": "9434",
-   "name": "ソフトバンク",
-   "price": 240.6,
-   "changePct": 1.22,
-   "volume": 41254200,
-   "t500": true
-  },
-  {
-   "code": "5802",
-   "name": "住友電気工業",
-   "price": 1540.5,
-   "changePct": -3.27,
-   "volume": 36598600,
+   "code": "4062",
+   "name": "イビデン",
+   "price": 6052.0,
+   "changePct": -7.42,
+   "volume": 54561700,
    "t500": true
   },
   {
    "code": "8729",
    "name": "ソニーフィナンシャルグループ",
-   "price": 144.8,
-   "changePct": -1.3,
-   "volume": 36169600,
+   "price": 144.0,
+   "changePct": -1.84,
+   "volume": 49893300,
+   "t500": true
+  },
+  {
+   "code": "5802",
+   "name": "住友電気工業",
+   "price": 1543.5,
+   "changePct": -3.08,
+   "volume": 47290700,
    "t500": true
   },
   {
    "code": "9501",
    "name": "東京電力ホールディングス",
-   "price": 426.1,
-   "changePct": -6.04,
-   "volume": 30143500,
-   "t500": true
-  },
-  {
-   "code": "8035",
-   "name": "東京エレクトロン",
-   "price": 8448.0,
-   "changePct": -7.87,
-   "volume": 25615800,
-   "t500": true
-  },
-  {
-   "code": "6976",
-   "name": "太陽誘電",
-   "price": 7530.0,
-   "changePct": -6.73,
-   "volume": 25236600,
-   "t500": true
-  },
-  {
-   "code": "5016",
-   "name": "JX金属",
-   "price": 2039.5,
-   "changePct": -8.26,
-   "volume": 25008100,
-   "t500": true
-  },
-  {
-   "code": "4755",
-   "name": "楽天グループ",
-   "price": 523.7,
-   "changePct": -3.02,
-   "volume": 24071200,
-   "t500": true
-  },
-  {
-   "code": "6857",
-   "name": "アドバンテスト",
-   "price": 27885.0,
-   "changePct": -6.05,
-   "volume": 23227000,
+   "price": 421.8,
+   "changePct": -6.99,
+   "volume": 38460400,
    "t500": true
   },
   {
    "code": "8306",
    "name": "三菱UFJフィナンシャル・グループ",
-   "price": 3276.0,
-   "changePct": -2.33,
-   "volume": 22612100,
+   "price": 3271.0,
+   "changePct": -2.47,
+   "volume": 34151600,
+   "t500": true
+  },
+  {
+   "code": "4755",
+   "name": "楽天グループ",
+   "price": 520.0,
+   "changePct": -3.7,
+   "volume": 33534500,
+   "t500": true
+  },
+  {
+   "code": "8035",
+   "name": "東京エレクトロン",
+   "price": 8536.0,
+   "changePct": -6.91,
+   "volume": 31794100,
+   "t500": true
+  },
+  {
+   "code": "5401",
+   "name": "日本製鉄",
+   "price": 683.7,
+   "changePct": -1.44,
+   "volume": 31117700,
+   "t500": true
+  },
+  {
+   "code": "5016",
+   "name": "JX金属",
+   "price": 2033.0,
+   "changePct": -8.55,
+   "volume": 29132400,
+   "t500": true
+  },
+  {
+   "code": "6976",
+   "name": "太陽誘電",
+   "price": 7506.0,
+   "changePct": -7.02,
+   "volume": 28026700,
    "t500": true
   },
   {
    "code": "5706",
    "name": "三井金属",
-   "price": 1283.5,
-   "changePct": -9.91,
-   "volume": 21808100,
+   "price": 1282.5,
+   "changePct": -9.97,
+   "volume": 26889900,
    "t500": true
   },
   {
-   "code": "6981",
-   "name": "村田製作所",
-   "price": 5593.0,
-   "changePct": -5.4,
-   "volume": 21802300,
+   "code": "6857",
+   "name": "アドバンテスト",
+   "price": 27950.0,
+   "changePct": -5.83,
+   "volume": 26831400,
    "t500": true
   }
  ]
