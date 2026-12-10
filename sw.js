@@ -1,5 +1,5 @@
 // 中身を更新したら CACHE の番号を上げる（スマホ側が新しい版に切り替わる）
-const CACHE = 'slcalc-v3';
+const CACHE = 'slcalc-v4';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

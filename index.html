@@ -84,7 +84,8 @@ button,input{touch-action:manipulation}
 .rk-vol{font-family:var(--f-num);font-size:12px;color:var(--muted);text-align:right;min-width:58px}
 .rk-empty{font-size:13px;color:var(--muted);padding:8px 2px;margin:0}
 .fixed{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px}
-.fk{font-size:13px;color:var(--muted)}
+.fk{font-size:13px;color:var(--muted);line-height:1.25}
+.fk small{font-family:var(--f-num);font-size:11px}
 .fv{font-family:var(--f-num);font-size:22px;font-weight:600}
 .fv.loss{color:var(--loss)} .fv.gain{color:var(--gain)}
 .pfx,.sfx{display:flex;align-items:center;padding:0 10px;font-family:var(--f-num);font-weight:600;font-size:18px;color:var(--muted)}
@@ -206,6 +207,11 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
           <div class="fixed"><span class="fk">損切り</span><span class="fv loss">−0.3%</span></div>
           <div class="fixed"><span class="fk">利確</span><span class="fv gain">+0.2%</span></div>
         </div>
+        <div class="pctrow" style="margin-top:8px">
+          <div class="fixed"><span class="fk">値幅<br><small id="tkStop"></small></span><span class="fv loss" id="yStop">—</span></div>
+          <div class="fixed"><span class="fk">値幅<br><small id="tkTp"></small></span><span class="fv gain" id="yTp">—</span></div>
+        </div>
+        <p class="hint" id="lossByShares"></p>
         <p class="hint" id="pctHint"></p>
       </div>
       <div class="field" id="xField">
@@ -330,6 +336,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
     if(p<=300000)return 100; if(p<=500000)return 500; if(p<=3000000)return 1000; if(p<=5000000)return 5000;
     if(p<=30000000)return 10000; if(p<=50000000)return 50000; return 100000;
   }
+  function nTicks(a,b){var p=Math.min(a,b),hi=Math.max(a,b),n=0;while(p<hi-1e-9&&n<100000){p=Math.round((p+tick(p+1e-9))*10)/10;n++}return n} // 呼値の区切りをまたいでも数えられるよう1つずつ進める
   function rnd(p,up){var t=tick(p),q=p/t;q=up?Math.ceil(q-1e-9):Math.floor(q+1e-9);return Math.round(q*t*10)/10}
   function fp(n){return n.toLocaleString('ja-JP',{maximumFractionDigits:1})}
   function raw(n){return String(Math.round(n*10)/10)}
@@ -395,6 +402,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 
   function blank(msg,warn){
     $('big').textContent='—'; $('big2').textContent='—'; $('pctHint').textContent=''; $('orderText').textContent=msg||'';
+    ['yStop','yTp'].forEach(function(id){$(id).textContent='—'}); ['tkStop','tkTp','lossByShares'].forEach(function(id){$(id).textContent=''});
     ['sGain','sLoss','sShares','sNeed'].forEach(function(id){$(id).textContent='—'});
     $('warns').innerHTML=warn?'<div class="warn">'+warn+'</div>':''; $('autoHint').textContent='';
   }
@@ -458,6 +466,9 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
       $('orderText').innerHTML=(o.long?'返済売り':'返済買い')+'：逆指値付通常注文　指値 <b class="num">'+fp(o.tp)+'円</b> ／ 逆指値 <b class="num">'+fp(o.stop)+'円'+(o.long?'以下':'以上')+'</b>で成行'+
         (!pctMode&&Math.abs(actual-st.rr)>0.05?'　<span>（丸め後の実比率 1:'+actual.toFixed(2)+'）</span>':'');
       if(pctMode){
+        $('yStop').textContent='−'+fp(risk)+'円'; $('yTp').textContent='+'+fp(reward)+'円';
+        $('tkStop').textContent=nTicks(e,o.stop)+'ティック'; $('tkTp').textContent=nTicks(e,o.tp)+'ティック';
+        $('lossByShares').textContent='損切りしたときの損失：'+[100,200,300].map(function(n){return n+'株 '+fy(-risk*n)}).join(' ／ ');
         $('pctHint').textContent='丸め後：損切り −'+(risk/e*100).toFixed(2)+'% ／ 利確 +'+(reward/e*100).toFixed(2)+'%　・この幅でトントンになる勝率 '+(risk/(risk+reward)*100).toFixed(1)+'%（手数料なし）';
       }
     }
