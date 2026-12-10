@@ -141,6 +141,14 @@ h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.02em}
 .copy:hover{border-color:var(--accent)}
 .order{font-size:13px;color:var(--muted);margin:4px 0 0}
 .order b{color:var(--ink);font-weight:600}
+.ifd{margin-top:10px;background:var(--bg);border-radius:8px;padding:10px 12px}
+.ifd-h{font-size:12px;color:var(--muted);margin-bottom:6px}
+.ifd-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.ifd-l li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}
+.ifd-l span{color:var(--muted);white-space:nowrap}
+.ifd-l b{font-family:var(--f-num);font-weight:600;text-align:right}
+.ifd-l b.gain{color:var(--gain)} .ifd-l b.loss{color:var(--loss)}
+.ifd-n{font-size:12px;color:var(--muted);margin:8px 0 0}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .stat{background:var(--bg);border-radius:8px;padding:8px 10px;min-width:0}
 .stat .k{font-size:11px;color:var(--muted);letter-spacing:.04em}
@@ -251,6 +259,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
     <div class="big-row" id="row2" hidden>
       <span class="k2">利確ライン</span><span class="big2" id="big2">—</span><span class="yen2">円</span>
     </div>
+    <div id="ifdBox"></div>
     <p class="order" id="orderText"></p>
     <div class="stats">
       <div class="stat"><div class="k">利確したら</div><div class="v gain" id="sGain">—</div></div>
@@ -401,7 +410,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
   }
 
   function blank(msg,warn){
-    $('big').textContent='—'; $('big2').textContent='—'; $('pctHint').textContent=''; $('orderText').textContent=msg||'';
+    $('big').textContent='—'; $('big2').textContent='—'; $('pctHint').textContent=''; $('orderText').textContent=msg||''; $('ifdBox').innerHTML='';
     ['yStop','yTp'].forEach(function(id){$(id).textContent='—'}); ['tkStop','tkTp','lossByShares'].forEach(function(id){$(id).textContent=''});
     ['sGain','sLoss','sShares','sNeed'].forEach(function(id){$(id).textContent='—'});
     $('warns').innerHTML=warn?'<div class="warn">'+warn+'</div>':''; $('autoHint').textContent='';
@@ -456,14 +465,20 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
     });
 
     if(risk<=0||reward<=0){
-      $('big').textContent='—'; $('orderText').textContent='';
+      $('big').textContent='—'; $('orderText').textContent=''; $('ifdBox').innerHTML='';
       warns.push('幅が狭すぎて、この比率では値段を置けません。比率を下げるか、幅を広げてください。');
     } else {
       $('big').textContent=fp((tpMode&&!pctMode)?o.tp:o.stop);
       lastLines={e:e,stop:o.stop,tp:o.tp};
       $('big2').textContent=fp(o.tp);
       var actual=reward/risk;
-      $('orderText').innerHTML=(o.long?'返済売り':'返済買い')+'：逆指値付通常注文　指値 <b class="num">'+fp(o.tp)+'円</b> ／ 逆指値 <b class="num">'+fp(o.stop)+'円'+(o.long?'以下':'以上')+'</b>で成行'+
+      var slip=tick(o.stop), slipLoss=(risk+slip)*st.shares;
+      $('ifdBox').innerHTML='<div class="ifd"><div class="ifd-h">注文の入れ方（IFDOCO：新規と同時に利確・損切りも入れる）</div><ol class="ifd-l">'+
+        '<li><span>① 新規</span><b>'+(o.long?'買建':'売建')+'　指値 '+fp(e)+'円 × '+fs(st.shares)+'</b></li>'+
+        '<li><span>② 利確（OCO）</span><b class="gain">'+(o.long?'売埋':'買埋')+'　指値 '+fp(o.tp)+'円</b></li>'+
+        '<li><span>③ 損切り（OCO）</span><b class="loss">'+(o.long?'売埋':'買埋')+'　逆指値 '+fp(o.stop)+'円'+(o.long?'以下':'以上')+'で成行</b></li></ol>'+
+        '<p class="ifd-n">逆指値は成行で約定するので、1ティック（'+fp(slip)+'円）滑ると損失 '+fy(-slipLoss)+'（−'+((risk+slip)/e*100).toFixed(2)+'%）。逆指値は不利な方向（'+(o.long?'下':'上')+'）に動かさない。IFDOCO・逆指値は東証で約定します（PTSは使われません）。</p></div>';
+      $('orderText').innerHTML='建てた後に入れるなら：'+(o.long?'返済売り':'返済買い')+'　逆指値付通常注文　指値 <b class="num">'+fp(o.tp)+'円</b> ／ 逆指値 <b class="num">'+fp(o.stop)+'円'+(o.long?'以下':'以上')+'</b>で成行'+
         (!pctMode&&Math.abs(actual-st.rr)>0.05?'　<span>（丸め後の実比率 1:'+actual.toFixed(2)+'）</span>':'');
       if(pctMode){
         $('yStop').textContent='−'+fp(risk)+'円'; $('yTp').textContent='+'+fp(reward)+'円';
