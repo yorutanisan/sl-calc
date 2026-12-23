@@ -1,45 +1,45 @@
 {
- "asof": "2026-12-23T14:23+09:00",
+ "asof": "2026-12-23T15:12+09:00",
  "note": "Yahoo Finance のデータ（約20分遅れ）",
  "items": [
   {
    "code": "285A",
    "name": "キオクシアホールディングス",
-   "price": 9219.0,
-   "changePct": 0.75,
-   "volume": 119176400,
+   "price": 9225.0,
+   "changePct": 0.82,
+   "volume": 132112700,
    "t500": true
   },
   {
    "code": "9432",
    "name": "NTT",
-   "price": 179.5,
-   "changePct": -0.06,
-   "volume": 106522200,
+   "price": 179.3,
+   "changePct": -0.17,
+   "volume": 112268700,
    "t500": true
   },
   {
    "code": "9984",
    "name": "ソフトバンクグループ",
-   "price": 4444.0,
-   "changePct": 0.34,
-   "volume": 75088900,
+   "price": 4439.0,
+   "changePct": 0.23,
+   "volume": 80877500,
    "t500": true
   },
   {
    "code": "8729",
    "name": "ソニーフィナンシャルグループ",
-   "price": 149.5,
-   "changePct": 3.39,
-   "volume": 64093300,
+   "price": 149.6,
+   "changePct": 3.46,
+   "volume": 73157100,
    "t500": true
   },
   {
    "code": "5803",
    "name": "フジクラ",
-   "price": 2374.5,
-   "changePct": -1.19,
-   "volume": 35311000,
+   "price": 2376.0,
+   "changePct": -1.12,
+   "volume": 38004800,
    "t500": true
   },
   {
@@ -47,63 +47,63 @@
    "name": "東京海上ホールディングス",
    "price": 579.7,
    "changePct": -0.05,
-   "volume": 32734100,
+   "volume": 35040400,
    "t500": true
   },
   {
    "code": "9434",
    "name": "ソフトバンク",
-   "price": 250.8,
-   "changePct": -0.24,
-   "volume": 28652500,
+   "price": 250.3,
+   "changePct": -0.44,
+   "volume": 32725300,
    "t500": true
   },
   {
    "code": "7201",
    "name": "日産自動車",
-   "price": 254.8,
-   "changePct": 0.99,
-   "volume": 25401700,
+   "price": 254.6,
+   "changePct": 0.91,
+   "volume": 28360700,
    "t500": true
   },
   {
    "code": "5801",
    "name": "古河電気工業",
-   "price": 2045.5,
-   "changePct": -1.82,
-   "volume": 24393800,
-   "t500": true
-  },
-  {
-   "code": "9501",
-   "name": "東京電力ホールディングス",
-   "price": 483.8,
-   "changePct": 0.31,
-   "volume": 21318900,
+   "price": 2033.0,
+   "changePct": -2.42,
+   "volume": 26559700,
    "t500": true
   },
   {
    "code": "5401",
    "name": "日本製鉄",
-   "price": 692.3,
-   "changePct": -0.39,
-   "volume": 20907900,
+   "price": 691.9,
+   "changePct": -0.45,
+   "volume": 23291000,
+   "t500": true
+  },
+  {
+   "code": "9501",
+   "name": "東京電力ホールディングス",
+   "price": 483.5,
+   "changePct": 0.25,
+   "volume": 22601700,
    "t500": true
   },
   {
    "code": "4062",
    "name": "イビデン",
-   "price": 5577.0,
-   "changePct": -1.05,
-   "volume": 18638300,
+   "price": 5549.0,
+   "changePct": -1.54,
+   "volume": 20608800,
    "t500": true
   },
   {
    "code": "8306",
    "name": "三菱UFJフィナンシャル・グループ",
-   "price": 3027.0,
-   "changePct": -0.49,
-   "volume": 17589700,
+   "price": 3023.0,
+   "changePct": -0.62,
+   "volume": 19137300,
    "t500": true
   },
   {
@@ -111,23 +111,23 @@
    "name": "トヨタ自動車",
    "price": 3585.0,
    "changePct": 0.34,
-   "volume": 15302000,
+   "volume": 17141100,
    "t500": true
   },
   {
    "code": "6857",
    "name": "アドバンテスト",
-   "price": 27360.0,
-   "changePct": -5.28,
-   "volume": 14371600,
+   "price": 27260.0,
+   "changePct": -5.63,
+   "volume": 16114900,
    "t500": true
   },
   {
    "code": "8035",
    "name": "東京エレクトロン",
-   "price": 8041.0,
-   "changePct": -2.77,
-   "volume": 11831400,
+   "price": 8049.0,
+   "changePct": -2.67,
+   "volume": 13131100,
    "t500": true
   },
   {
@@ -135,31 +135,31 @@
    "name": "ARCHION",
    "price": 292.0,
    "changePct": 1.04,
-   "volume": 11478800,
+   "volume": 12699200,
    "t500": false
-  },
-  {
-   "code": "6976",
-   "name": "太陽誘電",
-   "price": 7574.0,
-   "changePct": -1.03,
-   "volume": 10888700,
-   "t500": true
   },
   {
    "code": "7011",
    "name": "三菱重工業",
-   "price": 3489.0,
-   "changePct": 0.72,
-   "volume": 10488100,
+   "price": 3487.0,
+   "changePct": 0.66,
+   "volume": 12090100,
+   "t500": true
+  },
+  {
+   "code": "6976",
+   "name": "太陽誘電",
+   "price": 7528.0,
+   "changePct": -1.63,
+   "volume": 11918400,
    "t500": true
   },
   {
    "code": "8316",
    "name": "三井住友フィナンシャルグループ",
-   "price": 2940.5,
-   "changePct": -1.04,
-   "volume": 10334900,
+   "price": 2939.0,
+   "changePct": -1.09,
+   "volume": 11918000,
    "t500": true
   }
  ]
